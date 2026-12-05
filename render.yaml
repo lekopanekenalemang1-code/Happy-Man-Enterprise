@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: happy-man-enterprise
+    runtime: static
+    buildCommand: unzip -o render-dist.zip -d render-public
+    staticPublishPath: render-public
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
